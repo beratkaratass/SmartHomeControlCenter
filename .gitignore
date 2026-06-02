@@ -1,0 +1,32 @@
+# ---- Java build output ----
+out/
+bin/
+build/
+target/
+*.class
+sources.txt
+
+# ---- Packaging ----
+*.jar
+*.war
+*.zip
+
+# ---- IDEs / editors ----
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.project
+.classpath
+.settings/
+*.swp
+*~
+
+# ---- OS junk ----
+.DS_Store
+Thumbs.db
+
+# ---- Logs / temp ----
+*.log
+tmp/
