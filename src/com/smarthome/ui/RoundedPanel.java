@@ -6,13 +6,7 @@ import java.awt.Graphics2D;
 import javax.swing.BorderFactory;
 import javax.swing.JPanel;
 
-/**
- * A flat white "card" panel with rounded corners, a hairline border and a soft
- * drop shadow. The {@code margin} reserves space around the card so the shadow
- * is not clipped; content padding is added on top of that via the border.
- */
 class RoundedPanel extends JPanel {
-
     private final int arc;
     private final int margin;
 

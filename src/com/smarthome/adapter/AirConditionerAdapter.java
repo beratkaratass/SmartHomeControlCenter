@@ -2,13 +2,8 @@ package com.smarthome.adapter;
 
 import com.smarthome.devices.ToshibaAirConditioner;
 
-/**
- * ADAPTER for the {@link ToshibaAirConditioner} vendor SDK.
- * Maps the common protocol onto "start/stop/changeTemperature".
- */
 public class AirConditionerAdapter implements Climate {
-
-    private final ToshibaAirConditioner ac; // the adaptee
+    private final ToshibaAirConditioner ac;
     private final String name;
 
     public AirConditionerAdapter(String name, ToshibaAirConditioner ac) {

@@ -11,16 +11,8 @@ import java.awt.event.MouseEvent;
 
 import javax.swing.JComponent;
 
-/**
- * A flat, rounded, custom-painted button with hover/press feedback.
- *
- * PRIMARY  – solid accent fill (used for Facade scene buttons).
- * GHOST    – white chip with a hairline border (used for Undo / Redo).
- */
 class FlatButton extends JComponent {
-
     enum Kind { PRIMARY, GHOST }
-
     private final String text;
     private final Kind kind;
     private Runnable action;
@@ -39,14 +31,12 @@ class FlatButton extends JComponent {
                 hover = true;
                 repaint();
             }
-
             @Override
             public void mouseExited(MouseEvent e) {
                 hover = false;
                 pressed = false;
                 repaint();
             }
-
             @Override
             public void mousePressed(MouseEvent e) {
                 if (enabledFlat) {
@@ -54,7 +44,6 @@ class FlatButton extends JComponent {
                     repaint();
                 }
             }
-
             @Override
             public void mouseReleased(MouseEvent e) {
                 boolean fire = enabledFlat && pressed && contains(e.getPoint());
@@ -93,7 +82,6 @@ class FlatButton extends JComponent {
         int h = getHeight();
         int arc = 12;
         Color fg;
-
         if (kind == Kind.PRIMARY) {
             Color bg = !enabledFlat ? Theme.TRACK : (hover || pressed) ? Theme.ACCENT_DARK : Theme.ACCENT;
             fg = !enabledFlat ? Theme.TEXT_DIM : Color.WHITE;
@@ -104,7 +92,6 @@ class FlatButton extends JComponent {
             Theme.fillRound(g, 0, 0, w, h, arc, bg);
             Theme.strokeRound(g, 0.5, 0.5, w - 1, h - 1, arc, Theme.CARD_BORDER, 1f);
         }
-
         g.setFont(getFont());
         g.setColor(fg);
         FontMetrics fm = g.getFontMetrics();

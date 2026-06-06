@@ -2,14 +2,8 @@ package com.smarthome.adapter;
 
 import com.smarthome.devices.HikvisionCamera;
 
-/**
- * ADAPTER for the {@link HikvisionCamera} vendor SDK.
- * Exposes both the common on/off protocol and the extra
- * {@link Recordable} capability.
- */
 public class CameraAdapter implements Recordable {
-
-    private final HikvisionCamera cam; // the adaptee
+    private final HikvisionCamera cam;
     private final String name;
 
     public CameraAdapter(String name, HikvisionCamera cam) {

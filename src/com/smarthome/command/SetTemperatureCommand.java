@@ -2,12 +2,7 @@ package com.smarthome.command;
 
 import com.smarthome.adapter.Climate;
 
-/**
- * Concrete Command: change the A/C target temperature.
- * Stores the previous temperature for an exact undo.
- */
 public class SetTemperatureCommand implements Command {
-
     private final Climate ac;
     private final double newTemperature;
     private double previousTemperature;

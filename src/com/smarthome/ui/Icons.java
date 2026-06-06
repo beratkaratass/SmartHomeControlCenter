@@ -7,15 +7,10 @@ import java.awt.geom.Ellipse2D;
 import java.awt.geom.Line2D;
 import java.awt.geom.RoundRectangle2D;
 
-/**
- * Tiny hand-drawn monoline device icons. Drawn with vectors (not Unicode
- * glyphs) so they render identically on every OS and never show as tofu boxes.
- */
 final class Icons {
 
     private Icons() {
     }
-
     enum Kind { LAMP, AC, CAMERA }
 
     static void paint(Graphics2D base, Kind kind, int x, int y, int size, Color color) {

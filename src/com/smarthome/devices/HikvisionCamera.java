@@ -1,15 +1,6 @@
 package com.smarthome.devices;
 
-/**
- * Vendor SDK for a Hikvision security camera.
- *
- * A third device, a third protocol: "powerUp" / "powerDown" plus
- * "enableRecording" / "disableRecording". Notice it even has a capability
- * (recording) that the other devices do not. The Adapter exposes this through
- * a dedicated {@code Recordable} capability interface.
- */
 public class HikvisionCamera {
-
     private final String zone;
     private boolean online = false;
     private boolean recording = false;

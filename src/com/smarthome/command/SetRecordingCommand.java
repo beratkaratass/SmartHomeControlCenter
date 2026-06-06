@@ -2,15 +2,11 @@ package com.smarthome.command;
 
 import com.smarthome.adapter.Recordable;
 
-/**
- * Concrete Command: start or stop recording on a camera.
- * Remembers the previous recording state for undo.
- */
 public class SetRecordingCommand implements Command {
-
     private final Recordable camera;
     private final boolean target;
-    private boolean previous;
+    private boolean previousRecording;
+    private boolean previousPower;
 
     public SetRecordingCommand(Recordable camera, boolean target) {
         this.camera = camera;
@@ -19,13 +15,17 @@ public class SetRecordingCommand implements Command {
 
     @Override
     public void execute() {
-        previous = camera.isRecording();
+        previousRecording = camera.isRecording();
+        previousPower = camera.isOn();
         camera.setRecording(target);
     }
 
     @Override
     public void undo() {
-        camera.setRecording(previous);
+        camera.setRecording(previousRecording);
+        if (!previousPower) {
+            camera.turnOff(); // enabling recording can auto-power the camera; restore the off state
+        }
     }
 
     @Override

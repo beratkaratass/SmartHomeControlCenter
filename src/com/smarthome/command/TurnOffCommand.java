@@ -2,12 +2,7 @@ package com.smarthome.command;
 
 import com.smarthome.adapter.SmartDevice;
 
-/**
- * Concrete Command: switch a device OFF.
- * Symmetric to {@link TurnOnCommand}.
- */
 public class TurnOffCommand implements Command {
-
     private final SmartDevice device;
     private boolean wasOnBefore;
 

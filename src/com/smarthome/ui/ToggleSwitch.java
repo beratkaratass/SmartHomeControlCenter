@@ -12,18 +12,12 @@ import java.util.function.Consumer;
 import javax.swing.JComponent;
 import javax.swing.Timer;
 
-/**
- * A minimalist iOS-style on/off switch, fully custom painted with a short
- * slide animation. Clicking it fires the listener; programmatic
- * {@link #setOn(boolean, boolean)} can update it silently during refresh.
- */
 class ToggleSwitch extends JComponent {
 
     private static final int W = 46;
     private static final int H = 26;
-
     private boolean on;
-    private double pos; // animated knob position 0..1
+    private double pos;
     private Consumer<Boolean> listener;
     private final Timer animator;
 
@@ -34,7 +28,6 @@ class ToggleSwitch extends JComponent {
         setPreferredSize(new Dimension(W, H));
         setMinimumSize(new Dimension(W, H));
         setMaximumSize(new Dimension(W, H));
-
         animator = new Timer(12, e -> {
             double target = this.on ? 1 : 0;
             if (Math.abs(pos - target) < 0.04) {
@@ -45,7 +38,6 @@ class ToggleSwitch extends JComponent {
             }
             repaint();
         });
-
         addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
@@ -80,10 +72,8 @@ class ToggleSwitch extends JComponent {
         Theme.aa(g);
         int x = (getWidth() - W) / 2;
         int y = (getHeight() - H) / 2;
-
         Color track = Theme.blend(Theme.TRACK, Theme.ACCENT, pos);
         Theme.fillRound(g, x, y, W, H, H, track);
-
         int knob = H - 6;
         double kx = x + 3 + pos * (W - knob - 6);
         g.setColor(new Color(0, 0, 0, 30));

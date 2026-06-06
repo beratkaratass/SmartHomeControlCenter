@@ -6,9 +6,7 @@ import com.smarthome.adapter.Climate;
 import com.smarthome.command.SetTemperatureCommand;
 import com.smarthome.command.SmartHomeController;
 
-/** Tile for an air conditioner: power switch + target-temperature slider. */
 class AcCard extends DeviceCard {
-
     private final Climate ac;
     private final MiniSlider slider;
     private final JLabel value;
@@ -16,7 +14,6 @@ class AcCard extends DeviceCard {
     AcCard(Climate ac, SmartHomeController controller, Runnable onChange) {
         super(Icons.Kind.AC, ac, controller, onChange);
         this.ac = ac;
-
         int temp = round(ac.getTemperature());
         value = new JLabel(temp + "°C");
         slider = new MiniSlider(16, 30, temp);
@@ -25,7 +22,6 @@ class AcCard extends DeviceCard {
             controller.submit(new SetTemperatureCommand(ac, v));
             onChange.run();
         });
-
         content.add(labeledControl("Temperature", value, slider));
     }
 

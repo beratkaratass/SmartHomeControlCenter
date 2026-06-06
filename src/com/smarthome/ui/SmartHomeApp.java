@@ -29,17 +29,7 @@ import com.smarthome.devices.PhilipsHueLamp;
 import com.smarthome.devices.ToshibaAirConditioner;
 import com.smarthome.facade.SmartHomeFacade;
 
-/**
- * Modern, minimalist Swing front-end for the Smart Home Control Center.
- *
- * It does NOT reimplement any logic: it wires the same Adapters, the same
- * {@link SmartHomeController} (Command invoker) and the same
- * {@link SmartHomeFacade} that the console {@code Main} uses. The window is just
- * a third "client" sitting on top of the pattern core — which is exactly the
- * extensibility that Adapter + Command + Facade are meant to give you.
- */
 public class SmartHomeApp extends JFrame {
-
     private final SmartHomeController controller = new SmartHomeController();
     private final List<DeviceCard> cards = new ArrayList<>();
     private final LogPanel log = new LogPanel();
@@ -49,7 +39,6 @@ public class SmartHomeApp extends JFrame {
     public SmartHomeApp() {
         super("Smart Home");
 
-        // ---- subsystem (vendor devices) wrapped by Adapters ----
         LampAdapter lamp = new LampAdapter("Living Room Lamp", new PhilipsHueLamp("Living Room"));
         AirConditionerAdapter ac = new AirConditionerAdapter("Bedroom A/C", new ToshibaAirConditioner("Bedroom"));
         CameraAdapter camera = new CameraAdapter("Front Door Cam", new HikvisionCamera("Front Door"));
@@ -60,7 +49,6 @@ public class SmartHomeApp extends JFrame {
         cards.add(new AcCard(ac, controller, refresh));
         cards.add(new CameraCard(camera, controller, refresh));
 
-        // mirror every System.out line into the Activity panel
         PrintStream console = System.out;
         System.setOut(new PrintStream(log.tee(console), true));
 
@@ -172,12 +160,16 @@ public class SmartHomeApp extends JFrame {
                 });
     }
 
+    private void updateHistoryButtons() {
+        undoBtn.setEnabledFlat(controller.canUndo());
+        redoBtn.setEnabledFlat(controller.canRedo());
+    }
+
     private void refreshAll() {
         for (DeviceCard card : cards) {
             card.refresh();
         }
-        undoBtn.setEnabledFlat(controller.canUndo());
-        redoBtn.setEnabledFlat(controller.canRedo());
+        updateHistoryButtons();
     }
 
     public static void main(String[] args) {
@@ -185,7 +177,6 @@ public class SmartHomeApp extends JFrame {
         try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
         } catch (Exception ignored) {
-            // fall back to default L&F; our widgets are custom-painted anyway
         }
         SwingUtilities.invokeLater(() -> new SmartHomeApp().setVisible(true));
     }

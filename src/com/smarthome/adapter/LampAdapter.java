@@ -2,17 +2,8 @@ package com.smarthome.adapter;
 
 import com.smarthome.devices.PhilipsHueLamp;
 
-/**
- * ADAPTER. Translates the unified {@link SmartDevice} / {@link Dimmable}
- * protocol into the vendor-specific calls of {@link PhilipsHueLamp}.
- *
- * The client says {@code turnOn()}; the adapter calls {@code switchOn()}.
- * The vendor SDK is wrapped (object composition), not modified — so we obey
- * the Open/Closed Principle: a new vendor only needs a new adapter.
- */
 public class LampAdapter implements Dimmable {
-
-    private final PhilipsHueLamp lamp; // the adaptee
+    private final PhilipsHueLamp lamp;
     private final String name;
 
     public LampAdapter(String name, PhilipsHueLamp lamp) {

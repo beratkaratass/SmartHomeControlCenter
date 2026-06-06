@@ -10,17 +10,11 @@ import java.awt.geom.RoundRectangle2D;
 import java.util.HashSet;
 import java.util.Set;
 
-/**
- * Central design tokens (colors, fonts) and small Graphics2D helpers used by
- * every custom-painted widget. Keeping them here gives the whole UI one
- * consistent, minimalist visual language.
- */
 final class Theme {
 
     private Theme() {
     }
 
-    // ---- palette -------------------------------------------------------
     static final Color BG          = new Color(0xF4F5F7);
     static final Color CARD        = new Color(0xFFFFFF);
     static final Color CARD_BORDER = new Color(0xECEDF1);
@@ -32,15 +26,12 @@ final class Theme {
     static final Color ACCENT_SOFT = new Color(0xEAEEFF);
     static final Color TRACK       = new Color(0xE3E5EC);
     static final Color REC         = new Color(0xF2495C);
-
-    // ---- fonts ---------------------------------------------------------
     static final Font H1;
     static final Font CARD_TITLE;
     static final Font BODY;
     static final Font SMALL;
     static final Font BADGE;
     static final Font MONO;
-
     static {
         H1         = pick(Font.BOLD,  19, "SF Pro Display", "Helvetica Neue", "Segoe UI", "Inter", "Roboto");
         CARD_TITLE = pick(Font.BOLD,  15, "SF Pro Text", "Helvetica Neue", "Segoe UI", "Inter", "Roboto");
@@ -50,7 +41,6 @@ final class Theme {
         MONO       = pick(Font.PLAIN, 12, "Menlo", "Consolas", "DejaVu Sans Mono", "Monospaced");
     }
 
-    /** Return the first installed font family from {@code names}, else a sane default. */
     static Font pick(int style, float size, String... names) {
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         Set<String> available = new HashSet<>();
@@ -65,7 +55,6 @@ final class Theme {
         return new Font(Font.SANS_SERIF, style, Math.round(size)).deriveFont(size);
     }
 
-    // ---- graphics helpers ---------------------------------------------
     static void aa(Graphics2D g) {
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
@@ -84,7 +73,6 @@ final class Theme {
         g.draw(new RoundRectangle2D.Double(x, y, w, h, arc, arc));
     }
 
-    /** Cheap soft drop-shadow: a few stacked translucent rounded rectangles. */
     static void shadow(Graphics2D g, double x, double y, double w, double h, double arc) {
         for (int i = 6; i >= 1; i--) {
             g.setColor(new Color(0, 0, 0, 6));

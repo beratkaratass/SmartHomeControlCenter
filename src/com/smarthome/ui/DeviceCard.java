@@ -18,21 +18,10 @@ import com.smarthome.command.SmartHomeController;
 import com.smarthome.command.TurnOffCommand;
 import com.smarthome.command.TurnOnCommand;
 
-/**
- * Base class for a device "tile": icon + name + live state line + a power
- * switch. Subclasses drop their extra control (a slider, a record switch) into
- * the {@link #content} area.
- *
- * Every interaction here is turned into a Command and pushed through the shared
- * {@link SmartHomeController} — the GUI is simply another invoker on top of the
- * exact same pattern core that drives the console demo.
- */
 abstract class DeviceCard extends RoundedPanel {
-
     private final SmartDevice device;
     final SmartHomeController controller;
     final Runnable onChange;
-
     private final ToggleSwitch power;
     private final JLabel stateLbl;
     final JPanel content;
@@ -44,17 +33,14 @@ abstract class DeviceCard extends RoundedPanel {
         this.onChange = onChange;
         setLayout(new BorderLayout(0, 14));
 
-        // ---- header: icon | name + state | power switch ----
         JPanel header = new JPanel(new BorderLayout(14, 0));
         header.setOpaque(false);
-
         final Icons.Kind iconKind = icon;
         JComponent badge = new JComponent() {
             @Override
             public Dimension getPreferredSize() {
                 return new Dimension(40, 40);
             }
-
             @Override
             protected void paintComponent(Graphics g) {
                 Graphics2D g2 = (Graphics2D) g.create();
@@ -88,7 +74,6 @@ abstract class DeviceCard extends RoundedPanel {
         JPanel powerWrap = new JPanel(new GridBagLayout());
         powerWrap.setOpaque(false);
         powerWrap.add(power);
-
         header.add(badge, BorderLayout.WEST);
         header.add(titleBox, BorderLayout.CENTER);
         header.add(powerWrap, BorderLayout.EAST);
@@ -101,16 +86,17 @@ abstract class DeviceCard extends RoundedPanel {
         add(content, BorderLayout.CENTER);
     }
 
-    /** Subclasses describe their current state line, e.g. "On · 60%". */
     abstract String stateText();
 
-    /** Subclasses re-sync their extra control to the device state. */
     abstract void syncExtras();
 
-    /** Pull fresh state from the device into all widgets (never fires commands). */
-    final void refresh() {
+    final void refreshHeader() {
         power.setOn(device.isOn(), false);
         stateLbl.setText(stateText());
+    }
+
+    final void refresh() {
+        refreshHeader();
         syncExtras();
         repaint();
     }
@@ -119,7 +105,6 @@ abstract class DeviceCard extends RoundedPanel {
         stateLbl.setForeground(c);
     }
 
-    /** Shared builder for a captioned control row (caption + value over control). */
     static JPanel labeledControl(String caption, JLabel value, JComponent control) {
         JLabel cap = new JLabel(caption);
         cap.setFont(Theme.SMALL);

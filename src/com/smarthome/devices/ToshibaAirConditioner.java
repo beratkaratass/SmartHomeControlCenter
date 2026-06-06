@@ -1,14 +1,6 @@
 package com.smarthome.devices;
 
-/**
- * Vendor SDK for a Toshiba air conditioner.
- *
- * Another third-party device with a completely different protocol:
- * "start" / "stop" / "changeTemperature" instead of the lamp's
- * "switchOn" / "switchOff". An Adapter unifies it later.
- */
 public class ToshibaAirConditioner {
-
     private final String room;
     private boolean running = false;
     private double targetCelsius = 24.0;

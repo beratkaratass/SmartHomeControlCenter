@@ -6,30 +6,46 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Point;
+import java.awt.Window;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.event.MouseMotionAdapter;
 import java.util.function.IntConsumer;
 
 import javax.swing.JComponent;
+import javax.swing.SwingUtilities;
 
-/**
- * A clean, custom-painted horizontal slider.
- *
- * Fires {@code onChange} continuously while dragging (so a label can update
- * live) but {@code onCommit} only once, on mouse release. That single commit is
- * what becomes a Command — so dragging the slider does not spam the undo
- * history.
- */
 class MiniSlider extends JComponent {
 
     private static final int H = 28;
-    private static final int KN = 18; // knob diameter
+    private static final int KN = 18;
 
     private final int min;
     private final int max;
     private int value;
     private IntConsumer onChange;
     private IntConsumer onCommit;
+    private boolean dragging;
+    private Window dragWindow;
+
+    private final MouseAdapter windowMouseListener = new MouseAdapter() {
+        @Override
+        public void mouseReleased(MouseEvent e) {
+            finishDrag();
+        }
+    };
+
+    private final MouseMotionAdapter windowMotionListener = new MouseMotionAdapter() {
+        @Override
+        public void mouseDragged(MouseEvent e) {
+            if (!dragging) {
+                return;
+            }
+            Point p = SwingUtilities.convertPoint(e.getComponent(), e.getPoint(), MiniSlider.this);
+            setFromX(p.x);
+        }
+    };
 
     MiniSlider(int min, int max, int value) {
         this.min = min;
@@ -41,23 +57,52 @@ class MiniSlider extends JComponent {
         MouseAdapter ma = new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
+                dragging = true;
+                hookWindow();
                 setFromX(e.getX());
             }
-
             @Override
             public void mouseDragged(MouseEvent e) {
                 setFromX(e.getX());
             }
-
             @Override
             public void mouseReleased(MouseEvent e) {
-                if (onCommit != null) {
-                    onCommit.accept(value);
-                }
+                finishDrag();
             }
         };
         addMouseListener(ma);
         addMouseMotionListener(ma);
+    }
+
+    private void hookWindow() {
+        Window w = SwingUtilities.getWindowAncestor(this);
+        if (w == null || w == dragWindow) {
+            return;
+        }
+        unhookWindow();
+        dragWindow = w;
+        dragWindow.addMouseListener(windowMouseListener);
+        dragWindow.addMouseMotionListener(windowMotionListener);
+    }
+
+    private void unhookWindow() {
+        if (dragWindow == null) {
+            return;
+        }
+        dragWindow.removeMouseListener(windowMouseListener);
+        dragWindow.removeMouseMotionListener(windowMotionListener);
+        dragWindow = null;
+    }
+
+    private void finishDrag() {
+        if (!dragging) {
+            return;
+        }
+        dragging = false;
+        unhookWindow();
+        if (onCommit != null) {
+            onCommit.accept(value);
+        }
     }
 
     void setOnChange(IntConsumer c) {
@@ -72,7 +117,6 @@ class MiniSlider extends JComponent {
         return value;
     }
 
-    /** Update the value; only fires {@code onChange} when {@code fire} is true. */
     void setValue(int v, boolean fire) {
         v = clamp(v);
         boolean changed = v != value;
@@ -86,7 +130,11 @@ class MiniSlider extends JComponent {
     private void setFromX(int x) {
         int trackX = KN / 2;
         int trackW = getWidth() - KN;
-        double t = (x - trackX) / (double) Math.max(1, trackW);
+        if (trackW <= 0) {
+            return;
+        }
+        x = Math.max(trackX, Math.min(trackX + trackW, x));
+        double t = (x - trackX) / (double) trackW;
         int v = (int) Math.round(min + t * (max - min));
         setValue(v, true);
     }

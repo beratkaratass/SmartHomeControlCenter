@@ -1,18 +1,9 @@
 package com.smarthome.devices;
 
-/**
- * Vendor SDK for a Philips Hue smart lamp.
- *
- * NOTE: This is a third-party class. We do NOT control its API. Its method
- * names ("switchOn", "setBrightnessLevel", ...) are specific to this vendor
- * and are INCOMPATIBLE with the other devices. This incompatibility is the
- * exact problem the Adapter pattern solves in {@code com.smarthome.adapter}.
- */
 public class PhilipsHueLamp {
-
     private final String location;
     private boolean powered = false;
-    private int brightness = 0; // 0-100
+    private int brightness = 0;
 
     public PhilipsHueLamp(String location) {
         this.location = location;
